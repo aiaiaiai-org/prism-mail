@@ -2,6 +2,10 @@
 
 Calm mail intelligence for the Prism ecosystem: turn inbox noise into focused, actionable digests without making mail providers, AI vendors, or delivery clients part of the product core.
 
+## Target Prism boundary (migration plan)
+
+The [canonical Prism ecosystem contract](https://github.com/aiaiaiai-org/prism/blob/master/docs/ecosystem.md) makes Signal the operational ingress for external observations and authenticated client requests, Hub the only cross-component orchestrator, and Publish the external publication adapter. Prism Mail owns mail-specific normalization, selection and digest processing, returning its typed artifacts to Hub; it does not authorize or publish, or contact AI, Porter, Publish, or messaging surfaces as sibling runtimes. Hub arranges refinement, state, formatting and delivery as distinct boundaries. Shared local inference libraries remain implementation dependencies, not sibling network routes. AIS is the target owner of human identity, account grants and the protected publishing credential vault; Hub checks the grant and brokers the scoped publication envelope exclusively to Publish. Mail processing never receives publishing credentials; authorized read-only mail source access is separate. Existing source adapters, credential/identity plumbing and bot-mediated delivery described below are transitional, not evidence of an end-to-end migration. Telegram moves to Publish later; Threads is the first new publishing route.
+
 ## Status
 
 The first executable slice reads HQBase Mail API v1 inbox summaries and produces a versioned, deterministic JSON digest. It uses source excerpts, not AI-generated analysis. Live account access and Hub delivery are not yet verified.
